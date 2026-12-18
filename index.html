@@ -4,13 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Raptor Messenger</title>
-        <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0e1116">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Raptor">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%230e1116'/%3E%3Cpath d='M290 60L110 290h135l-25 162 180-230H265z' fill='%23ff5e1a'/%3E%3C/svg%3E">
-
     <style>
         :root {
             --bg-main: #0e1116; --bg-sidebar: #151921; --bg-chat: #0b0d12;
@@ -18,51 +17,67 @@
             --msg-out: #2a1812; --msg-out-border: #ff5e1a; --msg-in: #1b202b;
             --text-main: #f0f2f5; --text-muted: #8b949e;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background: var(--bg-main); color: var(--text-main); height: 100dvh; display: flex; overflow: hidden; }
-        .auth-overlay { position: fixed; inset: 0; background: rgba(11, 13, 18, 0.96); z-index: 100; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
-        .auth-box { background: var(--bg-sidebar); border: 1px solid #2b3242; padding: 32px; border-radius: 18px; width: 90%; max-width: 400px; text-align: center; }
-        .auth-logo { font-size: 28px; font-weight: 800; color: var(--accent); letter-spacing: 2px; margin-bottom: 10px; }
-        .auth-desc { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
-        .auth-input { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid #2b3242; background: #0e1116; color: var(--text-main); font-size: 16px; margin-bottom: 16px; outline: none; text-align: center; }
+        .auth-overlay { position: fixed; inset: 0; background: rgba(11, 13, 18, 0.97); z-index: 200; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px); }
+        .auth-box { background: var(--bg-sidebar); border: 1px solid #2b3242; padding: 32px; border-radius: 20px; width: 90%; max-width: 380px; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.7); }
+        .auth-logo { font-size: 30px; font-weight: 900; color: var(--accent); letter-spacing: 2px; margin-bottom: 8px; }
+        .auth-desc { color: var(--text-muted); font-size: 13px; margin-bottom: 22px; line-height: 1.4; }
+        .auth-input { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid #2b3242; background: #0e1116; color: var(--text-main); font-size: 16px; margin-bottom: 12px; outline: none; text-align: center; }
         .auth-input:focus { border-color: var(--accent); }
-        .auth-btn { width: 100%; padding: 14px; border-radius: 12px; border: none; background: var(--accent); color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; }
-        .sidebar { width: 320px; background: var(--bg-sidebar); border-right: 1px solid #232936; display: flex; flex-direction: column; flex-shrink: 0; }
-        .brand-header { padding: 16px 20px; border-bottom: 1px solid #232936; display: flex; justify-content: space-between; align-items: center; }
-        .brand-title { font-size: 22px; font-weight: 800; color: var(--accent); }
-        .user-badge { font-size: 12px; background: #212633; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--accent); cursor: pointer; font-weight: 600; }
-        .search-box { padding: 12px 16px; border-bottom: 1px solid #232936; }
+        .auth-btn { width: 100%; padding: 14px; border-radius: 12px; border: none; background: var(--accent); color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 4px; }
+        .sidebar { width: 330px; background: var(--bg-sidebar); border-right: 1px solid #232936; display: flex; flex-direction: column; flex-shrink: 0; }
+        .brand-header { padding: 16px 18px; border-bottom: 1px solid #232936; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .brand-title { font-size: 21px; font-weight: 900; color: var(--accent); letter-spacing: 1px; }
+        .header-actions { display: flex; gap: 6px; align-items: center; }
+        .icon-btn { background: #212633; border: 1px solid #323a4d; color: var(--text-main); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+        .user-badge { font-size: 12px; background: #212633; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--accent); cursor: pointer; font-weight: 600; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .search-box { padding: 10px 16px; border-bottom: 1px solid #232936; }
         .search-box input { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #2b3242; background: #0e1116; color: var(--text-main); outline: none; font-size: 14px; }
-        .section-label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); padding: 12px 16px 4px; font-weight: 700; }
+        .section-label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); padding: 12px 16px 4px; font-weight: 700; display: flex; justify-content: space-between; }
         .chat-list { flex: 1; overflow-y: auto; }
-        .chat-item { display: flex; align-items: center; padding: 12px 16px; cursor: pointer; border-left: 3px solid transparent; }
+        .chat-item { display: flex; align-items: center; padding: 12px 16px; cursor: pointer; border-left: 3px solid transparent; transition: 0.15s; }
         .chat-item:hover { background: #1c222d; }
         .chat-item.active { background: #212633; border-left: 3px solid var(--accent); }
         .avatar { width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #ff5e1a, #b82900); display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 12px; position: relative; flex-shrink: 0; text-transform: uppercase; }
-        .online-dot { width: 11px; height: 11px; background: #00e676; border: 2px solid var(--bg-sidebar); border-radius: 50%; position: absolute; bottom: -2px; right: -2px; }
+        .online-dot { width: 11px; height: 11px; background: #00e676; border: 2px solid var(--bg-sidebar); border-radius: 50%; position: absolute; bottom: -2px; right: -2px; display: none; }
+        .online-dot.visible { display: block; }
         .chat-info { flex: 1; overflow: hidden; }
-        .chat-name { font-weight: 600; font-size: 15px; margin-bottom: 3px; }
+        .chat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+        .chat-name { font-weight: 600; font-size: 15px; }
+        .unread-badge { background: var(--accent); color: #fff; font-size: 11px; font-weight: bold; padding: 2px 7px; border-radius: 10px; display: none; }
+        .unread-badge.show { display: inline-block; }
         .chat-preview { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .chat-area { flex: 1; display: flex; flex-direction: column; background: var(--bg-chat); background-image: radial-gradient(#1f2430 1px, transparent 1px); background-size: 24px 24px; min-width: 0; }
-        .chat-header { padding: 12px 20px; background: var(--bg-sidebar); border-bottom: 1px solid #232936; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-        .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-        .back-btn { display: none; background: #1f2430; border: 1px solid #323a4d; color: var(--text-main); padding: 6px 10px; border-radius: 8px; cursor: pointer; }
-        .header-user h3 { font-size: 16px; }
-        .header-user span { font-size: 12px; color: #00e676; }
-        .stealth-btn { background: #1f2430; color: var(--text-muted); border: 1px solid #323a4d; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; }
-        .stealth-btn.active { background: rgba(255, 94, 26, 0.15); color: var(--accent); border-color: var(--accent); }
-        .messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-        .message { max-width: 72%; padding: 10px 14px; font-size: 15px; line-height: 1.4; word-wrap: break-word; }
+        .chat-area { flex: 1; display: flex; flex-direction: column; background: var(--bg-chat); background-image: radial-gradient(#1f2430 1px, transparent 1px); background-size: 24px 24px; min-width: 0; position: relative; }
+        .chat-header { padding: 12px 18px; background: var(--bg-sidebar); border-bottom: 1px solid #232936; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .back-btn { display: none; background: #1f2430; border: 1px solid #323a4d; color: var(--text-main); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        .header-user { min-width: 0; }
+        .header-user h3 { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .header-user span { font-size: 12px; color: #00e676; display: block; }
+        .typing-text { color: var(--accent) !important; font-style: italic; }
+        .stealth-btn { background: #1f2430; color: var(--text-muted); border: 1px solid #323a4d; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; white-space: nowrap; }
+        .stealth-btn.active { background: rgba(255, 94, 26, 0.18); color: var(--accent); border-color: var(--accent); }
+        .messages { flex: 1; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .message { max-width: 75%; padding: 10px 14px; font-size: 15px; line-height: 1.4; word-wrap: break-word; position: relative; cursor: pointer; }
         .message.in { align-self: flex-start; background: var(--msg-in); border-radius: 4px 16px 16px 16px; border-left: 3px solid #4a5568; }
         .message.out { align-self: flex-end; background: var(--msg-out); border: 1px solid var(--msg-out-border); border-radius: 16px 4px 16px 16px; }
-        .message.stealth { border-style: dashed; opacity: 0.88; }
+        .message.stealth { border-style: dashed; opacity: 0.9; }
+        .reply-quote { background: rgba(0,0,0,0.3); border-left: 3px solid var(--accent); padding: 4px 8px; border-radius: 6px; font-size: 12px; margin-bottom: 6px; color: var(--text-muted); }
         .msg-sender { font-size: 12px; font-weight: bold; color: var(--accent); margin-bottom: 4px; }
-        .msg-img { max-width: 100%; max-height: 280px; border-radius: 10px; margin-top: 4px; display: block; cursor: pointer; }
+        .msg-img { max-width: 100%; max-height: 280px; border-radius: 10px; margin-top: 4px; display: block; }
         .msg-meta { font-size: 11px; color: var(--text-muted); margin-top: 5px; text-align: right; }
-        .input-area { padding: 12px 16px; background: var(--bg-sidebar); border-top: 1px solid #232936; display: flex; gap: 8px; align-items: center; }
-        .attach-btn { background: #1f2430; border: 1px solid #323a4d; color: var(--text-main); width: 44px; height: 44px; border-radius: 12px; font-size: 18px; cursor: pointer; flex-shrink: 0; }
-        .input-area input[type="text"] { flex: 1; padding: 12px 16px; border-radius: 12px; border: 1px solid #2b3242; background: #0e1116; color: var(--text-main); font-size: 15px; outline: none; min-width: 0; }
-        .send-btn { background: var(--accent); color: #fff; border: none; height: 44px; padding: 0 20px; border-radius: 12px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
+        .reply-bar { background: #1a202c; border-top: 1px solid #2b3242; padding: 8px 16px; display: none; justify-content: space-between; align-items: center; font-size: 13px; }
+        .reply-bar.show { display: flex; }
+        .reply-bar span { color: var(--accent); font-weight: 600; }
+        .input-area { padding: 10px 14px; background: var(--bg-sidebar); border-top: 1px solid #232936; display: flex; gap: 8px; align-items: center; }
+        .attach-btn { background: #1f2430; border: 1px solid #323a4d; color: var(--text-main); width: 42px; height: 42px; border-radius: 12px; font-size: 18px; cursor: pointer; flex-shrink: 0; }
+        .input-area input[type="text"] { flex: 1; padding: 11px 14px; border-radius: 12px; border: 1px solid #2b3242; background: #0e1116; color: var(--text-main); font-size: 15px; outline: none; min-width: 0; }
+        .send-btn { background: var(--accent); color: #fff; border: none; height: 42px; padding: 0 18px; border-radius: 12px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
+        .ctx-menu { position: fixed; background: #1c222d; border: 1px solid #323a4d; border-radius: 12px; padding: 6px; z-index: 300; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.6); min-width: 160px; }
+        .ctx-item { padding: 10px 14px; font-size: 14px; cursor: pointer; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
+        .ctx-item:hover { background: #2b3242; }
+        .ctx-item.danger { color: #ff5252; }
         @media (max-width: 768px) {
             .sidebar, .chat-area { width: 100%; height: 100%; }
             .chat-area { display: none; }
@@ -77,27 +92,39 @@
     <div class="auth-overlay" id="authOverlay">
         <div class="auth-box">
             <div class="auth-logo">⚡ RAPTOR</div>
-            <div class="auth-desc">Придумай уникальный никнейм, чтобы друзья могли найти тебя в поиске</div>
-            <input type="text" class="auth-input" id="nickInput" placeholder="Например: artem" maxlength="20" onkeypress="if(event.key==='Enter') loginUser()">
-            <button class="auth-btn" onclick="loginUser()">Войти в сеть</button>
+            <div class="auth-desc">Введи никнейм и 4-значный PIN-код для входа или регистрации аккаунта</div>
+            <input type="text" class="auth-input" id="nickInput" placeholder="Никнейм (например: artem)" maxlength="20">
+            <input type="password" inputmode="numeric" class="auth-input" id="pinInput" placeholder="PIN-код (4 цифры)" maxlength="4" onkeypress="if(event.key==='Enter') loginUser()">
+            <button class="auth-btn" id="loginBtn" onclick="loginUser()">Войти в сеть</button>
         </div>
+    </div>
+
+    <div class="ctx-menu" id="ctxMenu">
+        <div class="ctx-item" id="ctxReply">↩️ Ответить</div>
+        <div class="ctx-item" id="ctxCopy">📋 Копировать</div>
+        <div class="ctx-item danger" id="ctxDelete">🗑️ Удалить</div>
     </div>
 
     <div class="sidebar">
         <div class="brand-header">
             <div class="brand-title">⚡ RAPTOR</div>
-            <div class="user-badge" id="userBadge" onclick="logoutUser()">@гость</div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="joinPrivateRoom()" title="Создать или войти в закрытую комнату по коду">+</button>
+                <div class="user-badge" id="userBadge" onclick="logoutUser()">@гость</div>
+            </div>
         </div>
         <div class="search-box">
-            <input type="text" id="searchInput" placeholder="🔍 Найти друга по нику..." oninput="filterUsers()">
+            <input type="text" id="searchInput" placeholder="🔍 Поиск по нику..." oninput="filterUsers()">
         </div>
         <div class="chat-list">
-            <div class="section-label">Каналы</div>
-            <div class="chat-item active" id="chat-global" onclick="openChat('raptor_global_chat', 'Общий чат Raptor', this)">
-                <div class="avatar">🌐<div class="online-dot"></div></div>
-                <div class="chat-info">
-                    <div class="chat-name">Общий чат Raptor</div>
-                    <div class="chat-preview">Все пользователи сети</div>
+            <div class="section-label">Каналы и комнаты</div>
+            <div id="roomsContainer">
+                <div class="chat-item active" id="chat-raptor_global_chat" onclick="openChat('raptor_global_chat', 'Общий чат Raptor', this)">
+                    <div class="avatar">🌐<div class="online-dot visible"></div></div>
+                    <div class="chat-info">
+                        <div class="chat-top"><span class="chat-name">Общий чат Raptor</span><span class="unread-badge" id="badge-raptor_global_chat">0</span></div>
+                        <div class="chat-preview">Общий канал сети</div>
+                    </div>
                 </div>
             </div>
             <div class="section-label">Пользователи</div>
@@ -105,7 +132,7 @@
         </div>
     </div>
 
-    <div class="chat-area">
+    <div class="chat-area" onclick="hideCtxMenu()">
         <div class="chat-header">
             <div class="header-left">
                 <button class="back-btn" onclick="closeMobileChat()">←</button>
@@ -114,33 +141,35 @@
                     <span id="currentChatSub">в сети • общий канал</span>
                 </div>
             </div>
-            <button class="stealth-btn" id="stealthBtn" onclick="toggleStealth()">👁️ Невидимка: ВЫКЛ</button>
+            <button class="stealth-btn" id="stealthBtn" onclick="toggleStealth()">👁️ Автоудаление: ВЫКЛ</button>
         </div>
         <div class="messages" id="messagesContainer"></div>
+        <div class="reply-bar" id="replyBar">
+            <div>Ответ для <span id="replyAuthor"></span>: <i id="replyTextPreview"></i></div>
+            <button style="background:none;border:none;color:#fff;cursor:pointer;font-size:16px;" onclick="cancelReply()">✕</button>
+        </div>
         <div class="input-area">
             <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
             <button class="attach-btn" onclick="document.getElementById('imageInput').click()">📎</button>
-            <input type="text" id="messageInput" placeholder="Сообщение..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <input type="text" id="messageInput" placeholder="Сообщение..." oninput="handleTyping()" onkeypress="if(event.key==='Enter') sendMessage()">
             <button class="send-btn" onclick="sendMessage()">➤</button>
         </div>
     </div>
-        <script>
+    <script>
         function loadScript(src) {
             return new Promise((resolve) => {
                 const s = document.createElement('script');
-                s.src = src;
-                s.onload = resolve;
+                s.src = src; s.onload = resolve;
                 document.head.appendChild(s);
             });
         }
 
         const base = "https://www." + "gstatic.com" + "/firebasejs/10.12.2/";
-        
         Promise.all([
             loadScript(base + "firebase-app-compat.js"),
             loadScript(base + "firebase-database-compat.js")
         ]).then(() => {
-            const firebaseConfig = {
+            firebase.initializeApp({
                 apiKey: "AIzaSyBt-0zl01rHPESdHF7XA-kmEEqbKyDgydw",
                 authDomain: "raptor-33ce2." + "firebaseapp.com",
                 databaseURL: "https://raptor-33ce2-default-rtdb." + "firebaseio.com",
@@ -148,125 +177,241 @@
                 storageBucket: "raptor-33ce2.firebasestorage.app",
                 messagingSenderId: "466805459950",
                 appId: "1:466805459950:web:c787194b16edb31556dcff"
-            };
-
-            firebase.initializeApp(firebaseConfig);
+            });
             window.db = firebase.database();
-
-            if (window.username) {
+            if (window.username && window.userPin) {
                 document.getElementById('authOverlay').style.display = 'none';
                 window.initUserSession(window.username);
             }
         });
 
         window.username = localStorage.getItem('raptor_username') || "";
-        let isStealth = false;
-        let currentRoomId = 'raptor_global_chat';
-        let currentMessagesRef = null;
-        let allUsers = [];
-        let chatOpenTime = Date.now();
+        window.userPin = localStorage.getItem('raptor_pin') || "";
+        let isStealth = false, currentRoomId = 'raptor_global_chat', currentMessagesRef = null, currentTypingRef = null;
+        let allUsersData = {}, chatOpenTime = Date.now(), replyData = null, typingTimer = null, unreadCounts = {};
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+        }
 
         function playNotifySound() {
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(580, ctx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+                const osc = ctx.createOscillator(), gain = ctx.createGain();
+                osc.type = 'sine'; osc.frequency.setValueAtTime(600, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.12);
                 gain.gain.setValueAtTime(0.08, ctx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.15);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(); osc.stop(ctx.currentTime + 0.15);
             } catch (e) {}
         }
 
-        window.loginUser = function() {
+        window.loginUser = async function() {
             const rawNick = document.getElementById('nickInput').value.trim().toLowerCase().replace(/[^a-zа-я0-9_]/gi, '');
-            if (rawNick.length < 2) {
-                alert("Никнейм должен содержать минимум 2 символа");
-                return;
+            const pin = document.getElementById('pinInput').value.trim();
+            if (rawNick.length < 2) return alert("Ник должен быть от 2 символов");
+            if (!/^\d{4}$/.test(pin)) return alert("PIN-код должен состоять ровно из 4 цифр");
+            if (!window.db) return alert("Подождите 1 секунду, идет подключение...");
+
+            const userRef = window.db.ref('raptor_users/' + rawNick);
+            const snap = await userRef.once('value');
+            const existing = snap.val();
+
+            if (existing && existing.pin && existing.pin !== pin) {
+                return alert("Этот никнейм занят! Введите верный PIN-код или выберите другой ник.");
             }
-            window.username = rawNick;
-            localStorage.setItem('raptor_username', window.username);
+
+            window.username = rawNick; window.userPin = pin;
+            localStorage.setItem('raptor_username', rawNick);
+            localStorage.setItem('raptor_pin', pin);
             document.getElementById('authOverlay').style.display = 'none';
-            if (window.db) window.initUserSession(window.username);
+            window.initUserSession(rawNick);
         };
 
         window.logoutUser = function() {
-            if (confirm("Сменить никнейм?")) {
+            if (confirm("Выйти из аккаунта @" + window.username + "?")) {
                 localStorage.removeItem('raptor_username');
+                localStorage.removeItem('raptor_pin');
                 location.reload();
             }
         };
 
         window.initUserSession = function(nick) {
             document.getElementById('userBadge').innerText = "@" + nick;
-            window.db.ref('raptor_users/' + nick).set({ username: nick, lastSeen: Date.now() });
+            const myRef = window.db.ref('raptor_users/' + nick);
+            myRef.update({ username: nick, pin: window.userPin, online: true, lastSeen: Date.now() });
+            myRef.onDisconnect().update({ online: false, lastSeen: Date.now() });
+
             window.db.ref('raptor_users').on('value', (snap) => {
-                allUsers = Object.keys(snap.val() || {}).filter(u => u !== window.username);
-                renderUsers(allUsers);
+                allUsersData = snap.val() || {};
+                renderUsers();
             });
-            window.openChat('raptor_global_chat', 'Общий чат Raptor', document.getElementById('chat-global'), false);
+
+            const savedRooms = JSON.parse(localStorage.getItem('raptor_rooms') || '[]');
+            savedRooms.forEach(r => addRoomToSidebar(r.id, r.name, false));
+            window.openChat('raptor_global_chat', 'Общий чат Raptor', document.getElementById('chat-raptor_global_chat'), false);
         };
 
-        window.filterUsers = function() {
+        window.joinPrivateRoom = function() {
+            const code = prompt("Введи секретный код комнаты (или придумай новый для друзей):");
+            if (!code || code.trim().length < 2) return;
+            const cleanCode = code.trim().toLowerCase().replace(/[^a-zа-я0-9_-]/gi, '');
+            const roomId = 'room_' + cleanCode;
+            const roomName = '🔒 Комната: ' + cleanCode;
+            const saved = JSON.parse(localStorage.getItem('raptor_rooms') || '[]');
+            if (!saved.some(r => r.id === roomId)) {
+                saved.push({ id: roomId, name: roomName });
+                localStorage.setItem('raptor_rooms', JSON.stringify(saved));
+            }
+            addRoomToSidebar(roomId, roomName, true);
+        };
+
+        function addRoomToSidebar(roomId, roomName, autoOpen) {
+            if (document.getElementById('chat-' + roomId)) return;
+            const div = document.createElement('div');
+            div.className = 'chat-item'; div.id = 'chat-' + roomId;
+            div.innerHTML = `<div class="avatar" style="background:linear-gradient(135deg,#2b5876,#4e4376)">🔒</div><div class="chat-info"><div class="chat-top"><span class="chat-name">${escapeHtml(roomName)}</span><span class="unread-badge" id="badge-${roomId}">0</span></div><div class="chat-preview">Закрытый чат по коду</div></div>`;
+            div.onclick = () => window.openChat(roomId, roomName, div, true);
+            document.getElementById('roomsContainer').appendChild(div);
+            if (autoOpen) window.openChat(roomId, roomName, div, true);
+        }
+
+        window.filterUsers = () => renderUsers();
+
+        function renderUsers() {
             const q = document.getElementById('searchInput').value.trim().toLowerCase().replace('@', '');
-            renderUsers(allUsers.filter(u => u.toLowerCase().includes(q)));
-        };
-
-        function renderUsers(arr) {
+            const users = Object.keys(allUsersData).filter(u => u !== window.username && u.includes(q));
             const c = document.getElementById('usersContainer');
-            c.innerHTML = arr.length ? '' : `<div style="padding:12px 16px;font-size:13px;color:#8b949e;">Никого не найдено</div>`;
-            arr.forEach(user => {
+            c.innerHTML = users.length ? '' : `<div style="padding:12px 16px;font-size:13px;color:#8b949e;">Никого не найдено</div>`;
+            users.forEach(user => {
+                const uObj = allUsersData[user];
+                const roomId = 'dm_' + [window.username, user].sort().join('_');
+                const unread = unreadCounts[roomId] || 0;
                 const div = document.createElement('div');
-                div.className = 'chat-item';
-                div.innerHTML = `<div class="avatar">${user.slice(0,2)}<div class="online-dot"></div></div><div class="chat-info"><div class="chat-name">@${user}</div><div class="chat-preview">Личный чат</div></div>`;
-                div.onclick = () => window.openChat('dm_' + [window.username, user].sort().join('_'), '@' + user, div, true);
+                div.className = `chat-item ${currentRoomId === roomId ? 'active' : ''}`;
+                div.id = 'chat-' + roomId;
+                div.innerHTML = `<div class="avatar">${user.slice(0,2)}<div class="online-dot ${uObj.online ? 'visible' : ''}"></div></div><div class="chat-info"><div class="chat-top"><span class="chat-name">@${user}</span><span class="unread-badge ${unread > 0 ? 'show' : ''}" id="badge-${roomId}">${unread}</span></div><div class="chat-preview">${uObj.online ? 'в сети' : 'был(а) недавно'}</div></div>`;
+                div.onclick = () => window.openChat(roomId, '@' + user, div, true);
                 c.appendChild(div);
             });
         }
-
-        window.closeMobileChat = function() {
-            document.body.classList.remove('mobile-chat-open');
-        };
+        window.closeMobileChat = () => document.body.classList.remove('mobile-chat-open');
 
         window.openChat = function(roomId, title, el, openMobile = true) {
             if (!window.db) return;
             if (currentMessagesRef) currentMessagesRef.off();
-            currentRoomId = roomId;
-            chatOpenTime = Date.now();
+            if (currentTypingRef) currentTypingRef.off();
+            currentRoomId = roomId; chatOpenTime = Date.now();
+            unreadCounts[roomId] = 0;
+            const badge = document.getElementById('badge-' + roomId);
+            if (badge) { badge.innerText = '0'; badge.classList.remove('show'); }
+
             document.getElementById('currentChatTitle').innerText = title;
-            document.getElementById('currentChatSub').innerText = roomId === 'raptor_global_chat' ? 'в сети • общий канал' : 'в сети • личный чат';
+            const baseSub = roomId === 'raptor_global_chat' ? 'общий канал' : (roomId.startsWith('room_') ? 'закрытая комната' : 'личный чат');
+            document.getElementById('currentChatSub').innerText = 'в сети • ' + baseSub;
+            document.getElementById('currentChatSub').classList.remove('typing-text');
+
             document.querySelectorAll('.chat-item').forEach(i => i.classList.remove('active'));
             if (el) el.classList.add('active');
             if (openMobile) document.body.classList.add('mobile-chat-open');
+            cancelReply();
+
+            currentTypingRef = window.db.ref('typing/' + roomId);
+            currentTypingRef.on('value', (snap) => {
+                const tData = snap.val() || {};
+                const typers = Object.keys(tData).filter(u => u !== window.username && tData[u]);
+                const sub = document.getElementById('currentChatSub');
+                if (typers.length > 0) {
+                    sub.innerText = `@${typers[0]} печатает...`;
+                    sub.classList.add('typing-text');
+                } else {
+                    sub.innerText = 'в сети • ' + baseSub;
+                    sub.classList.remove('typing-text');
+                }
+            });
 
             const container = document.getElementById('messagesContainer');
             container.innerHTML = '';
             currentMessagesRef = window.db.ref('chats/' + roomId);
-            currentMessagesRef.on('child_added', (snap) => {
-                const d = snap.val();
-                const isMine = d.sender === window.username;
-                if (!isMine && d.timestamp && d.timestamp > chatOpenTime) playNotifySound();
-                const msg = document.createElement('div');
-                msg.className = `message ${isMine ? 'out' : 'in'} ${d.stealth ? 'stealth' : ''}`;
-                const sHtml = isMine ? '' : `<div class="msg-sender">${d.stealth ? '🥷 Аноним' : '@' + d.sender}</div>`;
-                const tHtml = d.text ? `<div>${d.text}</div>` : '';
-                const iHtml = d.image ? `<img src="${d.image}" class="msg-img" onclick="window.open(this.src)">` : '';
-                msg.innerHTML = `${sHtml}${tHtml}${iHtml}<div class="msg-meta">${d.stealth ? '🥷 скрыто • ' : ''}${d.time}</div>`;
-                container.appendChild(msg);
-                container.scrollTop = container.scrollHeight;
+            currentMessagesRef.on('child_added', (snap) => renderSingleMessage(snap.key, snap.val()));
+            currentMessagesRef.on('child_removed', (snap) => {
+                const elMsg = document.getElementById('msg-' + snap.key);
+                if (elMsg) elMsg.remove();
             });
+        };
+
+        function renderSingleMessage(key, d) {
+            if (!d) return;
+            if (d.stealth && d.timestamp && (Date.now() - d.timestamp > 15000)) {
+                window.db.ref('chats/' + currentRoomId + '/' + key).remove();
+                return;
+            }
+            const isMine = d.sender === window.username;
+            if (!isMine && d.timestamp && d.timestamp > chatOpenTime) playNotifySound();
+
+            const msg = document.createElement('div');
+            msg.id = 'msg-' + key;
+            msg.className = `message ${isMine ? 'out' : 'in'} ${d.stealth ? 'stealth' : ''}`;
+            const sHtml = isMine ? '' : `<div class="msg-sender">@${escapeHtml(d.sender)}</div>`;
+            const rHtml = d.replyTo ? `<div class="reply-quote"><b>@${escapeHtml(d.replyTo.sender)}:</b> ${escapeHtml(d.replyTo.text)}</div>` : '';
+            const tHtml = d.text ? `<div>${escapeHtml(d.text)}</div>` : '';
+            const iHtml = d.image ? `<img src="${d.image}" class="msg-img" onclick="event.stopPropagation();window.open(this.src)">` : '';
+            msg.innerHTML = `${sHtml}${rHtml}${tHtml}${iHtml}<div class="msg-meta">${d.stealth ? '🔥 15с • ' : ''}${d.time}</div>`;
+
+            msg.onclick = (e) => showCtxMenu(e, key, d, isMine);
+            const container = document.getElementById('messagesContainer');
+            container.appendChild(msg);
+            container.scrollTop = container.scrollHeight;
+
+            if (d.stealth) {
+                const left = Math.max(1000, 15000 - (Date.now() - (d.timestamp || Date.now())));
+                setTimeout(() => window.db.ref('chats/' + currentRoomId + '/' + key).remove(), left);
+            }
+        }
+
+        function showCtxMenu(e, key, d, isMine) {
+            e.stopPropagation();
+            const menu = document.getElementById('ctxMenu');
+            menu.style.display = 'block';
+            menu.style.left = Math.min(window.innerWidth - 170, e.clientX) + 'px';
+            menu.style.top = Math.min(window.innerHeight - 130, e.clientY) + 'px';
+
+            document.getElementById('ctxReply').onclick = () => {
+                replyData = { sender: d.sender, text: d.text || '📷 Фото' };
+                document.getElementById('replyAuthor').innerText = '@' + d.sender;
+                document.getElementById('replyTextPreview').innerText = replyData.text.slice(0, 30);
+                document.getElementById('replyBar').classList.add('show');
+                document.getElementById('messageInput').focus();
+                hideCtxMenu();
+            };
+            document.getElementById('ctxCopy').onclick = () => {
+                if (d.text) navigator.clipboard.writeText(d.text);
+                hideCtxMenu();
+            };
+            const delBtn = document.getElementById('ctxDelete');
+            delBtn.style.display = isMine ? 'flex' : 'none';
+            delBtn.onclick = () => {
+                window.db.ref('chats/' + currentRoomId + '/' + key).remove();
+                hideCtxMenu();
+            };
+        }
+
+        window.hideCtxMenu = () => document.getElementById('ctxMenu').style.display = 'none';
+        window.cancelReply = () => { replyData = null; document.getElementById('replyBar').classList.remove('show'); };
+
+        window.handleTyping = function() {
+            if (!window.db || !window.username) return;
+            window.db.ref('typing/' + currentRoomId + '/' + window.username).set(true);
+            clearTimeout(typingTimer);
+            typingTimer = setTimeout(() => window.db.ref('typing/' + currentRoomId + '/' + window.username).remove(), 2000);
         };
 
         window.toggleStealth = function() {
             isStealth = !isStealth;
             const btn = document.getElementById('stealthBtn');
             btn.classList.toggle('active', isStealth);
-            btn.innerText = isStealth ? '🥷 Невидимка: ВКЛ' : '👁️ Невидимка: ВЫКЛ';
+            btn.innerText = isStealth ? '🔥 Автоудаление: 15с' : '👁️ Автоудаление: ВЫКЛ';
         };
 
         function getTimeStr() {
@@ -279,13 +424,11 @@
             const text = inp.value.trim();
             if (!text || !window.username || !window.db) return;
             window.db.ref('chats/' + currentRoomId).push({
-                sender: window.username,
-                text: text,
-                time: getTimeStr(),
-                timestamp: Date.now(),
-                stealth: isStealth
+                sender: window.username, text, time: getTimeStr(),
+                timestamp: Date.now(), stealth: isStealth, replyTo: replyData
             });
-            inp.value = '';
+            window.db.ref('typing/' + currentRoomId + '/' + window.username).remove();
+            inp.value = ''; cancelReply();
         };
 
         window.handleImageUpload = function(e) {
@@ -297,29 +440,25 @@
                 img.onload = () => {
                     const c = document.createElement('canvas');
                     const scale = Math.min(1, 700 / img.width);
-                    c.width = img.width * scale;
-                    c.height = img.height * scale;
+                    c.width = img.width * scale; c.height = img.height * scale;
                     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
                     window.db.ref('chats/' + currentRoomId).push({
-                        sender: window.username,
-                        image: c.toDataURL('image/jpeg', 0.75),
-                        time: getTimeStr(),
-                        timestamp: Date.now(),
-                        stealth: isStealth
+                        sender: window.username, image: c.toDataURL('image/jpeg', 0.75),
+                        time: getTimeStr(), timestamp: Date.now(), stealth: isStealth, replyTo: replyData
                     });
+                    cancelReply();
                 };
                 img.src = ev.target.result;
             };
             reader.readAsDataURL(file);
             e.target.value = '';
         };
-                       if ('serviceWorker' in navigator) {
+
+        if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js').catch(() => {});
         }
-
-
     </script>
-</body>  
-
+</body>
 </html>
+
 
