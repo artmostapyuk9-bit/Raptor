@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Raptor Messenger</title>
+        <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0e1116">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Raptor">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%230e1116'/%3E%3Cpath d='M290 60L110 290h135l-25 162 180-230H265z' fill='%23ff5e1a'/%3E%3C/svg%3E">
+
     <style>
         :root {
             --bg-main: #0e1116; --bg-sidebar: #151921; --bg-chat: #0b0d12;
@@ -306,7 +313,13 @@
             reader.readAsDataURL(file);
             e.target.value = '';
         };
+                       if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+
+
     </script>
-</body>
+</body>  
+
 </html>
 
